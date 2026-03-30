@@ -1,0 +1,48 @@
+//IMSJBP1 JOB  CLASS=A,MSGCLASS=A,MSGLEVEL=(1,1),TIME=1440             
+//*                                                                    
+//IMSPROC  JCLLIB  ORDER=("YOUR IMS HLQ".PROCLIB)    <======== CHANGE HERE                     
+//*                                                             
+//DFSJBP  PROC MBR=TEMPNAME,PSB=,JVMOPMAS=DFSJVMMS,OUT=,               
+//            OPT=N,SPIE=0,TEST=0,DIRCA=000,                           
+//            STIMER=,CKPTID=,PARDLI=,                                 
+//            CPUTIME=,NBA=6,OBA=5,IMSID="YOUR IMS ID",AGN=IMS,   <======== CHANGE HERE                
+//            PREINIT=,RGN=0M,SOUT=A,                                  
+//            ALTID=,APARM=,                                           
+//            ENVIRON=DFSJVMEV,                                        
+//            LOCKMAX=,PRLD=,SSM=,JVM=64                               
+//*                                                                    
+//JBPRGN EXEC PGM=DFSRRC00,REGION=&RGN,                    
+//            PARM=(JBP,&MBR,&PSB,&JVMOPMAS,&OUT,          
+//            &OPT&SPIE&TEST&DIRCA,                        
+//            &STIMER,&CKPTID,&PARDLI,&CPUTIME,            
+//            &NBA,&OBA,&IMSID,&AGN,                       
+//            &PREINIT,&ALTID,                             
+//            '&APARM',&ENVIRON,                           
+//            &LOCKMAX,&PRLD,&SSM,&JVM)                    
+//*                                                        
+//STEPLIB  DD DSN="YOUR IMS HLQ".SDFSJLIB,DISP=SHR    <======== CHANGE HERE        
+//         DD DSN="YOUR IMS HLQ".SDFSRESL,DISP=SHR    <======== CHANGE HERE               
+//         DD DSN="YOUR IMS HLQ".PGMLIB,DISP=SHR      <======== CHANGE HERE               
+//         DD DSN=CEE.SCEERUN,DISP=SHR                     
+//         DD DSN=SYS1.CSSLIB,DISP=SHR                     
+//PROCLIB  DD DSN="YOUR IMS HLQ".PROCLIB,DISP=SHR     <======== CHANGE HERE                
+//SYSUDUMP DD SYSOUT=&SOUT,                                
+//         DCB=(LRECL=121,RECFM=VBA,BLKSIZE=3129),         
+//         SPACE=(125,(2500,100),RLSE,,ROUND)              
+//DFSSTAT  DD SYSOUT=*                                                 
+//JAVAERR  DD SYSOUT=*                                                 
+//STDERR   DD SYSOUT=*                                                 
+//STDOUT   DD SYSOUT=*                                                 
+//SYSPRINT DD SYSOUT=*                                                 
+//SYSTSPRT DD SYSOUT=*                                                 
+//SYSOUT   DD SYSOUT=*                                                 
+//SYSABOUT DD SYSOUT=*                                                 
+//* REXX EXEC SOURCE LOCATION                                          
+//SYSEXEC   DD DISP=SHR,DSN="YOUR IMS HLQ".SDFSEXEC   <======== CHANGE HERE                             
+//* REXX INPUT LOCATION WHEN STACK IS EMPTY                            
+//SYSTSIN  DD *                                                        
+//*                                                                    
+//         PEND                                                        
+//*                                                               
+//RUNIT   EXEC PROC=DFSJBP,MBR=JBPLAB,PSB=JBPLAB                   
+//                                                                     
