@@ -1,4 +1,4 @@
-package com.ibm.jbp.lab;
+package com.ibm.jbp.sample;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
@@ -8,7 +8,7 @@ import com.ibm.ims.dli.tm.ApplicationFactory;
 import com.ibm.ims.dli.tm.Transaction;
 import com.ibm.ims.jdbc.IMSDataSource;
 
-public class JBPLAB{
+public class JBPPARTS{
 	public static void main(String[] args) {
 		
 		try {
@@ -24,14 +24,7 @@ public class JBPLAB{
 		
 		if (driverType == 4) {
 			
-			IMSDataSource ds = new IMSDataSource();
-			ds.setHost("sample.host.name");
-			ds.setPortNumber(5555);
-			ds.setDriverType(driverType);
-			ds.setUser("myUser");
-			ds.setPassword("myPass");
-			ds.setDatabaseName("xml://JBPLAB");
-			connection = ds.getConnection();
+			
 			
 		} else if (driverType == 2) {
 			// Establish a Type 2 Connection Here. 

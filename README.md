@@ -1,10 +1,10 @@
-# ims-jbp-lab
+# ims-java-jbp
 
 ## Getting Started
-In this lab, you will set up an IMS JBP dependent region that can run a Java application that uses IMS type-2 drivers.
+In this sample program, you will set up an IMS JBP dependent region that can run a Java application that uses IMS type-2 drivers.
 
 ### Prerequisites
-To complete this lab in your environment, you will need the following software:
+To complete this sample program in your environment, you will need the following software:
 * Java 17 or later (on z/OS)
 * Visual Studio Code
 
@@ -14,8 +14,8 @@ You also need to understand how to work with the following software:
 * z/OS: Intermediate 
 * IMS: Intermediate
 
-### Download the ims-jbp-lab from GitHub
-Download the ims-jbp-lab project by clicking the **Clone or Download button** and then select **Download ZIP**. 
+### Download the ims-java-jbp from GitHub
+Download the ims-java-jbp project by clicking the **Clone or Download button** and then select **Download ZIP**. 
 
 ## Part one: Creating a PSB for your Java Batch Processing Region
 
@@ -27,7 +27,7 @@ Download the ims-jbp-lab project by clicking the **Clone or Download button** an
 
 ### Step one: Create a PSB
 
-1. Create a PSB for your JBP region to use. You can find the PSB under ***ims-jbp-lab->part-one-files->JBPLAB.txt*** 
+1. Create a PSB for your JBP region to use. You can find the PSB under ***ims-java-jbp->part-one-files->JBPPARTS.txt*** 
 
 1. Copy this file over to your system to your PSBSRC data set or wherever you want to keep your PSB sources.
    
@@ -40,7 +40,7 @@ in a JBP region.
 
     **Important:** Several lines in this job are marked to have a HLQ supplied before the job can be run. Correct these lines before moving the file to your system.
 
-If your PSBGEN runs with CC=0000 and a JBPLAB member was added to your PSBLIB data set, you are ready to move on to the next step.
+If your PSBGEN runs with CC=0000 and a JBPPARTS member was added to your PSBLIB data set, you are ready to move on to the next step.
 
 
 ### Step two: Run an ACBGEN and populate the IMS catalog
@@ -53,7 +53,7 @@ You can find a sample job under called ***DFS3UACB*** under the ***part-one-file
 
 **Important:** Just like the previous jobs, several marked lines in the job needs information replaced before the job can be run. Correct the job before copying the file to your system.
 
-If your job completes with CC=0000, and a JBPLAB member has been added to your ACBLIB, then you are ready to move on to the next step.
+If your job completes with CC=0000, and a JBPPARTS member has been added to your ACBLIB, then you are ready to move on to the next step.
 
 ### Step three: Ensure that the PSB is ready to use
 
@@ -62,13 +62,13 @@ There are still a few more things you will need to do for your PSB to be ready t
 1. Enter the IMPORT type-2 command to IMS to import the PSB into the catalog:
 
 ```
-IMPORT DEFN SOURCE(CATALOG) NAME(JBPLAB)
+IMPORT DEFN SOURCE(CATALOG) NAME(JBPPARTS)
 ```   
 
 2. Enter the CREATE type-2 command:
 
 ```
-CREATE PGM NAME(JPBLAB) LIKE(RSC(DFSIVP67)).   
+CREATE PGM NAME(JPBPARTS) LIKE(RSC(DFSIVP67)).   
 ```
 
 These commands allow IMS resources to use the DBD and PSB.
@@ -76,13 +76,13 @@ These commands allow IMS resources to use the DBD and PSB.
 3. To verify that the commnands worked properly, issue the QUERY command to see the PSB:
 
 ```
-QUERY PGM NAME(JBPLAB) SHOW(ALL)
+QUERY PGM NAME(JBPPARTS) SHOW(ALL)
 ```
 
 
 You should now see the PSB that you created and the LRgnType value should be JBP.
 
-![PSB Check](https://github.ibm.com/ims/ims-java-samples/blob/master/ims-java-lab-home/ims-jbp-lab/part-one-files/PsbCheck.png "PSB Check")
+![PSB Check](https://github.com/imsdev/ims-java-jbp/blob/68106335014295e5491d365df4c69aa328588a25/part-one-files/PsbCheck.png "PSB Check")
 
 
 If your query fails or your LRgnType value is not JBP, ensure that you followed the previous steps properly.
@@ -96,7 +96,7 @@ Congratulations! Your PSB is now ready to be used by your JBP region.
 * Required extensions: Project Manager for Java and Java Extension Pack 
 
 
-For this lab, you will write a simple Java program that can pass a single query against a database.
+For this sample program, you will write a simple Java program that can pass a single query against a database.
 
 Just like you would with a distributed Java program, you will use the IMS Universal drivers.
 
@@ -105,15 +105,15 @@ Writing this program is slightly different than how you would write it for a dis
 
 ### Step one: Set up your environment
 
-1. Navigate to **ims-jbp-lab->part-two-files**.
+1. Navigate to **ims-java-jbp->part-two-files**.
 
-2. Open the **java/lab** folder in a new VsCode window. This project has been already setup as a maven project and will automatically configure itself.
+2. Open the **java/sample** folder in a new VsCode window. This project has been already setup as a maven project and will automatically configure itself.
 
 You are now ready to start writing your application.
 
 ### Step two: Create an IMS application
 
-The Java program that you will work with is under ***java/lab->src->JBPLAB.java***.
+The Java program that you will work with is under ***java/sample->src->JBPPARTS.java***.
 
 1. Since the application will be running native to IMS, create a type-2 connection by locating the function: *createAnImsConnection()*.
 
@@ -124,13 +124,13 @@ IMSDataSource ds = new IMSDataSource();
 ds.setDriverType(driverType);
 ds.setUser("MYUSER");
 ds.setPassword("PASSWORD");
-ds.setDatabaseName("xml://JBPLAB");
+ds.setDatabaseName("xml://JBPPARTS");
 connection = ds.getConnection();
 ```
 Since DI21PART only contains keys, additional field data will be supplied using local metadata. This will be 
-contained in JBPLAB.xml and DI21PART.xml.
+contained in JBPPARTS.xml and DI21PART.xml.
 
-These files can be found under **part-two-files->java->lab->resources**
+These files can be found under **part-two-files->java->sample->resources**
 **Be sure to provide your system's user name and password.**
 
 Then the application will create and handle the input and output messages.
@@ -170,7 +170,7 @@ Congratulations! You created a sample application. You can add more code to your
 
 1. Export your application as a JAR file. This allows the application to be in a usable format for the JBP region.
 
-    a. In the Java Projects drop down, select the "|->" logo. Select JBPLAB as your main class. You will now have a JAR file called JBPLAB.jar.
+    a. In the Java Projects drop down, select the "|->" logo. Select JBPPARTS as your main class. You will now have a JAR file called JBPPARTS.jar.
 
 You are now ready to set up your environment for a JBP.
 
@@ -183,13 +183,13 @@ You are now ready to set up your environment for a JBP.
 
 ### Step one: Set up the directory and files
 
-For your Java program to run, you must add the IMS Universal drivers and JBPLAB.jar to your environment.
+For your Java program to run, you must add the IMS Universal drivers and JBPPARTS.jar to your environment.
 
 **IMSUDB.jar**
 
 This is your IMS Universal driver. This will allow you create a local, type-2 connection to the database that you will be working with.
 
-**JBPLAB.jar**
+**JBPPARTS.jar**
 
 This is your program JAR from the last step. This must be placed on your system for your JBP region to access it.
 
@@ -197,7 +197,7 @@ This is your program JAR from the last step. This must be placed on your system 
 
 1. Create a USS directory to store the files.
 
-    a. Using either z/OS, FTP, or Zowe Explorer, create a folder containing a pgm folder for your Java program (JBPLAB.jar), and a lib folder for all of the JAR files that your program will be using.
+    a. Using either z/OS, FTP, or Zowe Explorer, create a folder containing a pgm folder for your Java program (JBPPARTS.jar), and a lib folder for all of the JAR files that your program will be using.
 
     b. Use an FTP client or Zowe Explorer to transfer all of the files under **part-three-files->jars** into your *lib* folder and transfer your program JAR into the bin folder that was just created.
 
@@ -268,13 +268,13 @@ This proclib member maps your java program to the PSB resource we defined to IMS
 1. Use the left side of the equal sign to specify your PSB name and the right side with be the path to your .class file 
 in your Java application's .jar file. 
 
-For this lab, you will only need to add the line below to your proclib member.
+For this sample program, you will only need to add the line below to your proclib member.
 
 ```
 ********************************************************************** 
 * Test IMS JBP Program                                                 
 ********************************************************************** 
-JBPLAB=com/ibm/jbp/lab/JBPLAB     
+JBPPARTS=com/ibm/jbp/sample/JBPPARTS     
 ```
 
 Congratulations! You have successfully set up your Java environment.
@@ -285,7 +285,7 @@ Congratulations! You have successfully set up your Java environment.
 
     This job has some lines that must be modified for it to run in your environment. Those lines are marked. For more information on this procedure, see the [DFSJBP procedure documentation](https://www.ibm.com/docs/en/ims/latest?topic=environments-dfsjbp-procedure)
 
-2. In the first step that calls the DFSJBP proc, replace ***IMSID*** with your IMSID. The other default parameters will likely work for this lab.  
+2. In the first step that calls the DFSJBP proc, replace ***IMSID*** with your IMSID. The other default parameters will likely work for this sample program.  
 
 **Note that the JVM parm is set to JVM=64. If you use a version of Java that supports 31-bit instructions (Java 8 and earlier), this parameter can be set to 31 or 3164 (mixed mode)** 
 **to allow for interoperability with other 31-bit applications.**
@@ -314,4 +314,4 @@ If you see errors, the STDOUT and STDERR segments can provide more information a
 
 Congratulations! You have successfully created a JBP region.
 
-In the next lab you will modify this application to run in a JMP region and leverage Message Queue objects to make a conversational Java program.
+In the next sample program you will modify this application to run in a JMP region and leverage Message Queue objects to make a conversational Java program.

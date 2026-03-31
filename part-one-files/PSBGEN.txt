@@ -22,5 +22,5 @@
 //SYSUT1   DD  UNIT=(SYSDA,SEP=(SYSLMOD,SYSLIN)),                      
 //           SPACE=(1024,(100,10),RLSE),DISP=(,DELETE)                 
 //         PEND                                                        
-//DFSSAMT3 EXEC PSBGEN,MBR=JBPLAB                                  
+//DFSSAMT3 EXEC PSBGEN,MBR=JBPPARTS                                  
 //                                                                             
