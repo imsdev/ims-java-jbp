@@ -29,8 +29,7 @@
 //* ACBGEN INPUT PARMS TO UPDATE ACBLIB                                
 //*******************************************************************  
 //SYSIN   DD *                                                         
-         BUILD PSB=JBPPARTS                                            
-                                                     
+         BUILD PSB=JBPPARTS                                                                                        
 /*                                                                     
 //*******************************************************************  
 //* POPULATE UTILITY DATASETS                                          
