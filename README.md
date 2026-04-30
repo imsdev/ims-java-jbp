@@ -29,12 +29,14 @@ Download the ims-java-jbp project by clicking the **Clone or Download button** a
 
 1. Create a PSB for your JBP region to use. You can find the PSB under ***ims-java-jbp->part-one-files->JBPPARTS.txt*** 
 
-1. Copy this file over to your system to your PSBSRC data set or wherever you want to keep your PSB sources.
+2. Copy this file over to your system to your PSBSRC data set or wherever you want to keep your PSB sources.
+
+3. Your PSB will need to be using a version on DI21PART with populated field metadata for each segment. Otherwise you will need to point to another DBD with access to the parts database and populated field metadata for this lab to work.
    
     You might notice that the parameter "LANG=JAVA" is shown at the bottom of this job. This parameter is required for applications using this PSB that are running
 in a JBP region.
 
-1. Now that the PSB has been copied onto your system, run your PSBGEN job.
+4. Now that the PSB has been copied onto your system, run your PSBGEN job.
 
     If you do not already have a PSBGEN job on your system, there is a sample job called ***PSBGEN.txt*** under the ***part-one-files*** directory.
 
@@ -124,7 +126,7 @@ IMSDataSource ds = new IMSDataSource();
 ds.setDriverType(driverType);
 ds.setUser("MYUSER");
 ds.setPassword("PASSWORD");
-ds.setDatabaseName("xml://JBPPARTS");
+ds.setDatabaseName("JBPPARTS");
 connection = ds.getConnection();
 ```
 Since DI21PART only contains keys, additional field data will be supplied using local metadata. This will be 
